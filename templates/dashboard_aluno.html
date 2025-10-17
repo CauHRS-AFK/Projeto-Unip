@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard do Aluno - UNIP</title>
+    <p><a href="{{ url_for('caixa_de_entrada') }}">Ver Mensagens</a></p>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Bem-vindo, {{ aluno.nome }}!</h1>
+      <p>RA: {{ aluno.ra }}</p>
+    </div>
+
+    <h2>Minhas Notas e Faltas</h2>
+
+    {% if aluno.notas %}
+
+    <table>
+      <thead>
+        <tr>
+          <th>Matéria</th>
+          <th>Nota</th>
+          <th>Faltas</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for nota in aluno.notas %}
+        <tr>
+          <td>{{ nota.materia }}</td>
+          <td>{{ nota.nota }}</td>
+          <td>{{ nota.faltas }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>Ainda não há notas e faltas lançadas para você.</p>
+    {% endif %}
+
+    <br />
+    <a href="{{ url_for('login') }}">Sair</a>
+  </body>
+</html>

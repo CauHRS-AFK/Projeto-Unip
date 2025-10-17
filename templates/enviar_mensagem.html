@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Escrever Mensagem - UNIP</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Escrever Mensagem</h1>
+      <form method="POST">
+        <label for="destinatario_tipo">Tipo de Destinatário:</label>
+        <select name="destinatario_tipo" id="destinatario_tipo">
+          <option value="aluno">Aluno</option>
+          <option value="professor">Professor</option>
+        </select>
+
+        <br />
+
+        <label for="destinatario_id_aluno">Escolha o Aluno:</label>
+        <select name="destinatario_id" id="destinatario_id_aluno">
+          {% for aluno in alunos %}
+          <option value="{{ aluno.id }}">
+            {{ aluno.nome }} (RA: {{ aluno.ra }})
+          </option>
+          {% endfor %}
+        </select>
+
+        <br />
+
+        <label for="destinatario_id_professor">Escolha o Professor:</label>
+        <select name="destinatario_id" id="destinatario_id_professor">
+          {% for professor in professores %}
+          <option value="{{ professor.id }}">{{ professor.nome }}</option>
+          {% endfor %}
+        </select>
+
+        <br />
+
+        <label for="assunto">Assunto:</label>
+        <input type="text" name="assunto" required />
+
+        <br />
+
+        <label for="conteudo">Mensagem:</label>
+        <textarea name="conteudo" rows="5" required></textarea>
+
+        <br />
+
+        <button type="submit">Enviar Mensagem</button>
+      </form>
+      <br />
+      <a href="{{ url_for('caixa_de_entrada') }}"
+        >Voltar para a Caixa de Entrada</a
+      >
+    </div>
+  </body>
+</html>

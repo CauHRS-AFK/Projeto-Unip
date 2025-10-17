@@ -1,0 +1,11 @@
+# Ignora a pasta do ambiente virtual
+venv/
+# Ignora o cache do Python
+__pycache__/
+*.pyc
+# Ignora o banco de dados e arquivos de upload
+site.db
+uploads/
+# Arquivos de configurações de IDEs
+.vscode/
+.idea/

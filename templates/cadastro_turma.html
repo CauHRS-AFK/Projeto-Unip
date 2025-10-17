@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cadastrar Turma - UNIP</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Cadastrar Nova Turma</h1>
+      <form method="POST">
+        <label for="nome_turma">Nome da Turma:</label>
+        <input type="text" name="nome_turma" required />
+        <br />
+        <label for="disciplina_id">Disciplina:</label>
+        <select name="disciplina_id" required>
+          {% for disciplina in disciplinas %}
+          <option value="{{ disciplina.id }}">{{ disciplina.nome }}</option>
+          {% endfor %}
+        </select>
+        <br />
+        <h2>Alunos da Turma</h2>
+        {% for aluno in alunos %}
+        <input type="checkbox" name="alunos" value="{{ aluno.id }}" />
+        <label for="alunos">{{ aluno.nome }} (RA: {{ aluno.ra }})</label><br />
+        {% endfor %}
+        <br />
+        <button type="submit">Cadastrar</button>
+      </form>
+      <br />
+      <a href="{{ url_for('dashboard_professor') }}">Voltar para o Dashboard</a>
+    </div>
+  </body>
+</html>

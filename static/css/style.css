@@ -1,0 +1,183 @@
+/* Importa a fonte do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap');
+
+/* Estilos globais para o corpo da página */
+body {
+  font-family: 'Open Sans', sans-serif;
+  background-color: #222a48; /* Fundo escuro para a tela toda */
+  color: #fff; /* Muda a cor da fonte para branco */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Estilo para o contêiner principal */
+.container {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+}
+
+/* Estilo para títulos */
+h1 {
+  color: #004c8c; /* Azul escuro da UNIP */
+  border-bottom: 2px solid #004c8c;
+  padding-bottom: 10px;
+}
+
+h2 {
+  color: #333;
+}
+
+/* Estilo para links e botões */
+a {
+  color: #e44d26; /* Laranja da UNIP */
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  background-color: #e44d26;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #d1411e;
+}
+
+/* Estilo para formulários */
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+label {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #555;
+}
+
+input[type='text'],
+input[type='password'],
+input[type='number'],
+select {
+  width: 80%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+/* Estilo para tabelas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background-color: #f8f9fa; /* Fundo do cabeçalho claro */
+  color: #333; /* Texto do cabeçalho escuro */
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+td {
+  background-color: #fff; /* Fundo das células branco */
+}
+
+tr:nth-child(even) td {
+  background-color: #f8f9fa; /* Fundo de linhas pares mais claro */
+  color: #333; /* Texto escuro para essas linhas */
+}
+tr:nth-child(even) td a {
+  color: #007bff; /* Links azuis em fundo claro */
+}
+
+/* Estilo para notas NP1 e NP2 na tabela */
+td:nth-child(4),
+td:nth-child(5) {
+  color: #e44d26; /* Cor da nota */
+  font-weight: bold;
+}
+
+/* Estilos Específicos para a Tabela de Notas no Layout Escuro */
+.dark-container {
+  background-color: #1a1e2b; /* Fundo mais escuro para o bloco */
+  color: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+.dark-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.dark-table th,
+.dark-table td {
+  border: none;
+  padding: 15px;
+  text-align: center;
+  color: #fff;
+}
+
+.dark-table th {
+  background-color: #222a48; /* Cor do cabeçalho da tabela */
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.dark-table-row {
+  background-color: #2e3549; /* Fundo da linha da tabela */
+  margin-bottom: 10px;
+  display: table-row;
+}
+
+.dark-table-row td {
+  background-color: #2e3549;
+  border-top: 2px solid #1a1e2b; /* Espaçamento entre as linhas */
+}
+
+/* Cores de destaque para o conteúdo da tabela */
+.dark-table .status {
+  color: #00d1a4; /* Verde para status "Cursando" */
+}
+
+.dark-table .nota {
+  color: #e44d26; /* Laranja para as notas */
+}

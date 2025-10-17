@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login - UNIP</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <body>
+      <div class="container">
+        <h1>Login UNIP</h1>
+      </div>
+    </body>
+
+    <form method="POST" action="{{ url_for('login') }}">
+      <label for="id_ou_ra">RA ou ID de Professor:</label>
+      <input type="text" name="id_ou_ra" required />
+      <br />
+      <label for="senha">Senha:</label>
+      <input type="password" name="senha" required />
+      <br />
+      <button type="submit">Entrar</button>
+    </form>
+    <br />
+    <p>
+      Ainda não tem uma conta?
+      <a href="{{ url_for('cadastro') }}">Cadastre-se aqui.</a>
+    </p>
+  </body>
+</html>

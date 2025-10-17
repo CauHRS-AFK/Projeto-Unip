@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Caixa de Entrada - UNIP</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="dark-container">
+      <h1>Caixa de Entrada</h1>
+      <a href="{{ url_for('dashboard_professor') }}" style="color: #66b2ff"
+        >Voltar para o Dashboard</a
+      >
+      <hr style="border-color: #444" />
+
+      {% if mensagens %} {% for mensagem in mensagens %}
+      <div
+        class="mensagem-card"
+        style="
+          background-color: #2e3549;
+          padding: 15px;
+          border-radius: 8px;
+          margin-bottom: 15px;
+        "
+      >
+        <p><strong>De:</strong> {{ mensagem.remetente.nome }}</p>
+        <p><strong>Assunto:</strong> {{ mensagem.assunto }}</p>
+        <p><strong>Mensagem:</strong> {{ mensagem.corpo }}</p>
+        <p style="font-size: 0.8em; color: #aaa">
+          Enviada em: {{ mensagem.data_envio.strftime('%d/%m/%Y %H:%M') }}
+        </p>
+      </div>
+      {% endfor %} {% else %}
+      <p>Nenhuma mensagem na sua caixa de entrada.</p>
+      {% endif %}
+    </div>
+  </body>
+</html>

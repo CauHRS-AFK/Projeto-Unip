@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gerenciar Turma {{ turma.nome }} - UNIP</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Gerenciar Turma: {{ turma.nome }}</h1>
+      <p>Disciplina: {{ turma.disciplina.nome }}</p>
+
+      <hr />
+
+      <h2>Diário de Atividades</h2>
+      <form method="POST">
+        <label for="data">Data:</label>
+        <input type="date" name="data" required />
+        <br />
+        <label for="conteudo">Conteúdo da Aula:</label>
+        <textarea name="conteudo" rows="4" required></textarea>
+        <br />
+        <button type="submit">Registrar Aula</button>
+      </form>
+
+      <h3>Registros Anteriores</h3>
+      {% if diario %} {% for registro in diario %}
+      <div class="registro">
+        <p><strong>Data:</strong> {{ registro.data.strftime('%d/%m/%Y') }}</p>
+        <p><strong>Conteúdo:</strong> {{ registro.conteudo }}</p>
+      </div>
+      <hr />
+      {% endfor %} {% else %}
+      <p>Nenhum registro no diário desta turma.</p>
+      {% endif %}
+
+      <hr />
+
+      <h2>Upload de Atividades</h2>
+      <form method="POST" enctype="multipart/form-data">
+        <label for="titulo">Título:</label>
+        <input type="text" name="titulo" required />
+        <br />
+        <label for="descricao">Descrição (opcional):</label>
+        <textarea name="descricao" rows="2"></textarea>
+        <br />
+        <label for="arquivo">Arquivo:</label>
+        <input type="file" name="arquivo" required />
+        <br />
+        <button type="submit">Upload</button>
+      </form>
+
+      <h3>Atividades Disponíveis</h3>
+      {% if atividades %} {% for atividade in atividades %}
+      <div class="atividade">
+        <p><strong>{{ atividade.titulo }}</strong></p>
+        <p>{{ atividade.descricao }}</p>
+        <a
+          href="{{ url_for('download_atividade', filename=atividade.caminho_arquivo.split('/')[-1]) }}"
+          >Baixar</a
+        >
+      </div>
+      <hr />
+      {% endfor %} {% else %}
+      <p>Nenhuma atividade disponível.</p>
+      {% endif %}
+
+      <br />
+      <a href="{{ url_for('dashboard_professor') }}">Voltar</a>
+    </div>
+  </body>
+</html>

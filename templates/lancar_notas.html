@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lançar Notas - UNIP</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container" style="max-width: 600px; margin-bottom: 20px">
+      <h1>Lançar Notas e Faltas</h1>
+      <p>Preencha abaixo para atualizar o histórico de **{{ aluno.nome }}**.</p>
+      <hr />
+      <form method="POST">
+        <label for="disciplina_id">Matéria:</label>
+        <select name="disciplina_id" required>
+          {% for disciplina in disciplinas %}
+          <option value="{{ disciplina.id }}">{{ disciplina.nome }}</option>
+          {% endfor %}
+        </select>
+        <br />
+        <label for="np1">Nota NP1:</label>
+        <input type="number" name="np1" step="0.1" required />
+        <br />
+        <label for="np2">Nota NP2:</label>
+        <input type="number" name="np2" step="0.1" required />
+        <br />
+        <label for="faltas">Faltas:</label>
+        <input type="number" name="faltas" required />
+        <br />
+        <label for="status">Status:</label>
+        <select name="status">
+          <option value="Cursando">Cursando</option>
+          <option value="Finalizado">Finalizado</option>
+          <option value="Trancado">Trancado</option>
+        </select>
+        <br />
+        <input type="hidden" name="aluno_id" value="{{ aluno.id }}" />
+        <button type="submit">Lançar</button>
+      </form>
+    </div>
+
+    <div class="dark-container">
+      <h2>Histórico do Aluno</h2>
+      <p>Aluno: {{ aluno.nome }} (RA: {{ aluno.ra }})</p>
+
+      {% if historico %}
+      <table class="dark-table">
+        <thead>
+          <tr>
+            <th>MATÉRIA</th>
+            <th>TIPO</th>
+            <th>STATUS</th>
+            <th>NOTA NP1</th>
+            <th>NOTA NP2</th>
+            <th>FALTAS</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for registro in historico %}
+          <tr class="dark-table-row">
+            <td>{{ registro.disciplina }}</td>
+            <td>{{ registro.tipo }}</td>
+            <td class="status">{{ registro.status }}</td>
+            <td class="nota">{{ registro.np1 }}</td>
+            <td class="nota">{{ registro.np2 }}</td>
+            <td>{{ registro.faltas }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p>Nenhuma nota ou falta lançada para este aluno.</p>
+      {% endif %}
+    </div>
+
+    <br />
+    <a href="{{ url_for('dashboard_professor') }}">Voltar para o Dashboard</a>
+  </body>
+</html>

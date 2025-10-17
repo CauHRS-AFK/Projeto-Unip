@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard do Professor - UNIP</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="dark-container">
+      <h1
+        style="
+          color: #66b2ff;
+          border-bottom: 2px solid #66b2ff;
+          padding-bottom: 10px;
+        "
+      >
+        Bem-vindo, {{ professor.nome }}!
+      </h1>
+      <p style="color: #fff">
+        Total de alunos cadastrados:
+        <strong style="color: #00d1a4">{{ total_alunos }}</strong>
+        |
+        <a href="{{ url_for('caixa_de_entrada') }}" style="color: #00d1a4">
+          Caixa de Entrada (<strong style="color: #00d1a4"
+            >{{ total_mensagens }}</strong
+          >
+          mensagens)
+        </a>
+      </p>
+
+      <hr style="border-color: #444; margin: 20px 0" />
+
+      <h2 style="color: #fff; margin-bottom: 15px">Minhas Turmas</h2>
+      {% if professor.turmas %}
+      <ul style="list-style-type: none; padding: 0">
+        {% for turma in professor.turmas %}
+        <li style="margin-bottom: 10px">
+          <a
+            href="{{ url_for('gerenciar_turma', turma_id=turma.id) }}"
+            style="color: #66b2ff; font-weight: bold; font-size: 1.1em"
+          >
+            {{ turma.nome }} ({{ turma.disciplina.nome }})
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p style="color: #aaa">Nenhuma turma cadastrada.</p>
+      {% endif %}
+      <a
+        href="{{ url_for('cadastro_turma') }}"
+        style="color: #00d1a4; font-weight: bold"
+        >Criar nova turma</a
+      >
+
+      <hr style="border-color: #444; margin: 20px 0" />
+
+      <h2 style="color: #fff; margin-bottom: 15px">Lista de Alunos</h2>
+      {% if alunos %}
+      <table class="dark-table" style="text-align: left">
+        <thead>
+          <tr>
+            <th style="width: 15%">RA</th>
+            <th style="width: 40%">NOME</th>
+            <th style="width: 45%">AÇÕES</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for aluno in alunos %}
+          <tr class="dark-table-row">
+            <td>{{ aluno.ra }}</td>
+            <td>{{ aluno.nome }}</td>
+            <td>
+              <a
+                href="{{ url_for('lancar_notas', ra=aluno.ra) }}"
+                style="
+                  color: #00d1a4;
+                  text-decoration: none;
+                  font-weight: bold;
+                  margin-right: 15px;
+                "
+                >Lançar Notas</a
+              >
+              <span style="color: #fff">|</span>
+              <a
+                href="{{ url_for('enviar_mensagem') }}"
+                style="
+                  color: #66b2ff;
+                  text-decoration: none;
+                  font-weight: bold;
+                  margin-left: 15px;
+                "
+                >Enviar Mensagem</a
+              >
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p style="color: #aaa">Nenhum aluno cadastrado.</p>
+      {% endif %}
+    </div>
+
+    <br />
+    <div style="text-align: center; margin-top: 20px">
+      <a
+        href="{{ url_for('gerar_relatorio') }}"
+        style="
+          color: #00d1a4;
+          text-decoration: none;
+          font-weight: bold;
+          margin-right: 20px;
+        "
+        >Gerar Relatório da Turma</a
+      >
+      <span style="color: #fff">|</span>
+      <a
+        href="{{ url_for('logout') }}"
+        style="
+          color: #e44d26;
+          text-decoration: none;
+          font-weight: bold;
+          margin-left: 20px;
+        "
+        >Sair</a
+      >
+    </div>
+  </body>
+</html>

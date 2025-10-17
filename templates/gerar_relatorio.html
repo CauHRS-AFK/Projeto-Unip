@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gerar Relatório - UNIP</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="dark-container">
+      <h1>Gerar Relatório de Desempenho</h1>
+
+      <form method="POST" style="margin-bottom: 20px">
+        <label for="turma_id">Selecione a Turma:</label>
+        <select
+          name="turma_id"
+          required
+          style="
+            padding: 8px;
+            background-color: #222a48;
+            color: #fff;
+            border: 1px solid #444;
+          "
+        >
+          {% for turma in turmas %}
+          <option value="{{ turma.id }}">
+            {{ turma.nome }} ({{ turma.disciplina.nome }})
+          </option>
+          {% endfor %}
+        </select>
+        <br />
+        <button
+          type="submit"
+          style="
+            padding: 10px 20px;
+            background-color: #00d1a4;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+          "
+        >
+          Gerar Relatório
+        </button>
+      </form>
+
+      {% if relatorio %}
+      <hr style="border-color: #444" />
+      <h2>Relatório de Desempenho da Turma</h2>
+      <table class="dark-table">
+        <thead>
+          <tr>
+            <th>Aluno</th>
+            <th>RA</th>
+            <th>NP1</th>
+            <th>NP2</th>
+            <th>Média Final</th>
+            <th>Faltas</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for aluno in relatorio %}
+          <tr class="dark-table-row">
+            <td>{{ aluno.nome_aluno }}</td>
+            <td>{{ aluno.ra }}</td>
+            <td class="nota">{{ aluno.np1 }}</td>
+            <td class="nota">{{ aluno.np2 }}</td>
+            <td class="nota">{{ aluno.media_final }}</td>
+            <td>{{ aluno.faltas }}</td>
+            <td class="status">{{ aluno.status }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+
+    <br />
+    <a
+      href="{{ url_for('dashboard_professor') }}"
+      style="color: #66b2ff; margin-left: 50px"
+      >Voltar para o Dashboard</a
+    >
+  </body>
+</html>
